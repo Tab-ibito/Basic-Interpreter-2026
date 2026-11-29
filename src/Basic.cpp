@@ -22,6 +22,7 @@ int main() {
             // TODO: The main function.
             TokenStream tokens = lexer.tokenize(line);
             if (tokens.peek()->type == TokenType::QUIT) {
+                program.programEnd();
                 break;
             } else if (tokens.peek()->type == TokenType::LIST) {
                 program.list();

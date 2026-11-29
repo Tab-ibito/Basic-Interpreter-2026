@@ -13,10 +13,19 @@ void Program::removeStmt(int line) {
 
 void Program::run() {
     programCounter_ = recorder_.startLine();
-    while (programCounter_ != -1) {
+    // 空程序跳过
+    if (programCounter_ == -1) return;
+    int endLine = programCounter_;
+    while (recorder_.nextLine(endLine) != -1) {
+        endLine = recorder_.nextLine(endLine);
+    }
+    while (programCounter_ != -1 && programCounter_ <= endLine) {
         const Statement* stmt = recorder_.get(programCounter_);
         stmt->execute(vars_, *this);
-        programCounter_ = recorder_.nextLine(programCounter_);
+        if (programCounter_ != -1 && !recorder_.hasLine(programCounter_)) {
+            std::cout << "LINE NUMBER ERROR" << std::endl;
+            return;
+        }
     }
     resetAfterRun();
 }
@@ -38,12 +47,14 @@ int Program::getPC() const noexcept {
     return programCounter_;
 }
 
-void Program::changePC(int line) {
+void Program::changePC (int line) {
     programCounter_ = line;
 }
 
 void Program::programEnd() {
     programEnd_ = true;
+    recorder_.clear();
+    vars_.clear();
 }
 
 void Program::setPC() noexcept {
@@ -55,5 +66,5 @@ void Program::setPC(int line) noexcept {
 }
 
 void Program::resetAfterRun() noexcept {
-    vars_.clear();
+    // vars_.clear();
 }

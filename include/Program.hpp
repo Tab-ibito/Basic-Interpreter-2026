@@ -31,7 +31,7 @@ class Program {
   private:
     Recorder recorder_;
     VarState vars_;
-    int programCounter_;
+    int programCounter_ = 0;
     bool programEnd_;
 
     void resetAfterRun() noexcept;
