@@ -63,6 +63,7 @@ void InputStatement::execute(VarState& state, Program& program) const {
         }
         size_t last = input.find_last_not_of(" \t\r\n"); // 去除后缀
         std::string trimmed = input.substr(first, last - first + 1);
+        // try-catch 防止抛 std::out_of_range 等 std 异常
         try {
             size_t pos = 0;
             int val = std::stoi(trimmed, &pos);
