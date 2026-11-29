@@ -58,8 +58,9 @@ void InputStatement::execute(VarState& state, Program& program) const {
         std::cout << " ? ";
         std::getline(std::cin, input);
         val = 0;
+        is_negative = false;
         // 特判
-        if (input == "-") {
+        if (input.empty() && input == "-") {
             std::cout << "INVALID NUMBER" << std::endl;
             continue;
         }
@@ -103,7 +104,7 @@ IfStatement::IfStatement(std::string source, Expression* leftExpr, char op, Expr
 }
 
 void IfStatement::execute(VarState& state, Program& program) const {
-    bool f;
+    bool f = false;
     int lhs = leftExpr_->evaluate(state);
     int rhs = rightExpr_->evaluate(state);
     if (op_ == '>') f = lhs > rhs;

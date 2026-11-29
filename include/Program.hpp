@@ -32,7 +32,7 @@ class Program {
     Recorder recorder_;
     VarState vars_;
     int programCounter_ = 0;
-    bool programEnd_;
+    bool programEnd_ = false;
 
     void resetAfterRun() noexcept;
 };
