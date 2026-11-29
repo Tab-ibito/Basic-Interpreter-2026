@@ -1,1 +1,14 @@
-BasedOnStyle: Google
+Language: Cpp
+BasedOnStyle: LLVM          # 基础风格：LLVM, Google, Chromium, Mozilla, WebKit
+IndentWidth: 4              # 缩进宽度（空格数）
+TabWidth: 4                 # Tab 宽度
+UseTab: Never               # Never | ForIndentation | Always
+ColumnLimit: 120            # 每行最大字符数（0 表示不限制）
+PointerAlignment: Left      # 指针/引用对齐：Left (int* p) | Right (int *p) | Middle
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+BreakBeforeBraces: Attach   # 大括号换行：Attach | Allman | Linux | Mozilla
+SortIncludes: CaseSensitive # 头文件排序：Never | CaseInsensitive | CaseSensitive
+AlignConsecutiveAssignments:
+  Enabled: false
