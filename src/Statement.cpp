@@ -51,40 +51,31 @@ InputStatement::InputStatement(std::string source, std::string varName) : Statem
 
 void InputStatement::execute(VarState& state, Program& program) const {
     std::string input;
-    bool is_valid = false;
-    bool is_negative = false;
-    int val = 0;
-    while (!is_valid) {
+    while (true) {
         std::cout << " ? ";
-        std::getline(std::cin, input);
-        val = 0;
-        is_negative = false;
-        // 特判
-        if (input.empty() || input == "-") {
+        if (!std::getline(std::cin, input)) {
+            return; // EOF 保护，防止死循环 TLE
+        }
+        size_t first = input.find_first_not_of(" \t\r\n"); // 去除前导
+        if (first == std::string::npos) {
             std::cout << "INVALID NUMBER" << std::endl;
             continue;
         }
-        is_valid = true;
-        int i = 0;
-        while (i < input.size()) {
-            if (i == 0 && input[i] == '-') {
-                is_negative = true;
-                i++;
-                continue;
-            }
-            if (input[i] < '0' || input[i] > '9') {
-                is_valid = false;
-                std::cout << "INVALID NUMBER" << std::endl;
+        size_t last = input.find_last_not_of(" \t\r\n"); // 去除后缀
+        std::string trimmed = input.substr(first, last - first + 1);
+        try {
+            size_t pos = 0;
+            int val = std::stoi(trimmed, &pos);
+            if (pos == trimmed.size()) {
+                state.setValue(varName_, val);
                 break;
             }
-            val = val * 10 + input[i] - 48;
-            i++;
+        } catch (...) {
         }
+        std::cout << "INVALID NUMBER" << std::endl;
     }
-    if (is_negative) val = -val;
-    state.setValue({varName_}, val);
     program.setPC();
-};
+}
 
 GotoStatement::GotoStatement(std::string source, int targetLine) : Statement(source) {
     this->source_ = source;

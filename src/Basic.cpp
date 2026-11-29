@@ -21,6 +21,10 @@ int main() {
         try {
             // TODO: The main function.
             TokenStream tokens = lexer.tokenize(line);
+            if (tokens.empty()) {
+                // 排除空行
+                throw BasicError("SYNTAX ERROR");
+            }
             if (tokens.peek()->type == TokenType::QUIT) {
                 program.programEnd();
                 break;
@@ -41,7 +45,7 @@ int main() {
                 } else {
                     Statement* stmt = parsed.fetchStatement();
                     int line = *(parsed.getLine());
-                    if (line <= 0) throw BasicError("SYNTAX ERROR");
+                    if (line <= 0) throw BasicError("LINE NUMBER ERROR");
                     if (stmt == nullptr) {
                         // 只有行号，删除
                         program.removeStmt(line);
