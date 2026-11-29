@@ -60,7 +60,7 @@ void InputStatement::execute(VarState& state, Program& program) const {
         val = 0;
         is_negative = false;
         // 特判
-        if (input.empty() && input == "-") {
+        if (input.empty() || input == "-") {
             std::cout << "INVALID NUMBER" << std::endl;
             continue;
         }
