@@ -8,6 +8,7 @@
 
 class Recorder {
   public:
+    Recorder() = default;
     ~Recorder();
 
     void add(int line, Statement* stmt);

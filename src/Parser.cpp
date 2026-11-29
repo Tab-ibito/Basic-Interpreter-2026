@@ -145,7 +145,7 @@ Statement* Parser::parseGoto(TokenStream& tokens, const std::string& originLine)
 
     int targetLine = parseLiteral(lineToken);
     // TODO: create a corresponding stmt and return it.
-    return new GOTOStatement(originLine, targetLine);
+    return new GotoStatement(originLine, targetLine);
 }
 
 Statement* Parser::parseIf(TokenStream& tokens, const std::string& originLine) const {

@@ -29,9 +29,23 @@ int main() {
                 program.clear();
             } else if (tokens.peek()->type == TokenType::RUN) {
                 program.run();
+            } else {
+                ParsedLine parsed = parser.parseLine(tokens, line);
+                if (!parsed.getLine().has_value()) {
+                    // 没有得到行号，直接执行
+                    program.execute(parsed.getStatement());
+                } else {
+                    Statement* stmt = parsed.fetchStatement();
+                    int line = *(parsed.getLine());
+                    if (stmt == nullptr) {
+                        // 只有行号，删除
+                        program.removeStmt(line);
+                    } else {
+                        // 正常加入
+                        program.addStmt(line, stmt);
+                    }
+                }
             }
-            ParsedLine parsed = parser.parseLine(tokens, line);
-            program.addStmt(*(parsed.getLine()), parsed.getStatement());
         } catch (const BasicError& e) {
             std::cout << e.message() << "\n";
         }

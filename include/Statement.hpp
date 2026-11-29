@@ -27,7 +27,7 @@ class Statement {
 class LetStatement : public Statement {
   public:
     explicit LetStatement(std::string source, std::string varName, Expression* expr);
-    ~LetStatement() = default;
+    ~LetStatement();
 
     void execute(VarState& state, Program& program) const override;
 
@@ -42,7 +42,7 @@ class LetStatement : public Statement {
 class PrintStatement : public Statement {
   public:
     explicit PrintStatement(std::string source, Expression* expr);
-    ~PrintStatement() = default;
+    ~PrintStatement();
 
     void execute(VarState& state, Program& program) const override;
 
@@ -84,7 +84,7 @@ class GotoStatement : public Statement {
 class IfStatement : public Statement {
   public:
     explicit IfStatement(std::string source, Expression* leftExpr, char op, Expression* rightExpr, int targetLine);
-    ~IfStatement() = default;
+    ~IfStatement();
 
     void execute(VarState& state, Program& program) const override;
 

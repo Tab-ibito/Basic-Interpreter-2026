@@ -1,4 +1,5 @@
 #include "Program.hpp"
+#include <iostream>
 
 // TODO: Imply interfaces declared in the Program.hpp.
 
@@ -29,7 +30,11 @@ void Program::clear() {
     vars_.clear();
 }
 
-int Program::getPC() const {
+void Program::execute(Statement* stmt) {
+    stmt->execute(vars_, *this);
+}
+
+int Program::getPC() const noexcept {
     return programCounter_;
 }
 
@@ -41,14 +46,14 @@ void Program::programEnd() {
     programEnd_ = true;
 }
 
-void Program::setPC(){
+void Program::setPC() noexcept {
     programCounter_ = recorder_.nextLine(programCounter_);
 }
 
-void Program::setPC(int line)  {
+void Program::setPC(int line) noexcept {
     programCounter_ = line;
 }
 
-void Program::resetAfterRun() {
+void Program::resetAfterRun() noexcept {
     vars_.clear();
 }

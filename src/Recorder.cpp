@@ -3,6 +3,12 @@
 #include "Recorder.hpp"
 #include <iostream>
 
+Recorder::~Recorder() {
+    for (auto [line, stmt] : lines_) {
+        delete stmt;
+    }
+}
+
 void Recorder::add(int line, Statement* stmt) {
     if (hasLine(line)) {
         lines_.at(line) = stmt;
@@ -10,30 +16,33 @@ void Recorder::add(int line, Statement* stmt) {
 }
 
 void Recorder::remove(int line) {
-    if (hasLine(line)) lines_.erase(line);
+    if (hasLine(line)) {
+        delete lines_.at(line);
+        lines_.erase(line);
+    }
 }
 
-const Statement* Recorder::get(int line) const {
+const Statement* Recorder::get(int line) const noexcept {
     if (hasLine(line)) {
         return lines_.at(line);
     } else return nullptr;
 }
 
-bool Recorder::hasLine(int line) const {
+bool Recorder::hasLine(int line) const noexcept {
     return (lines_.find(line) != lines_.end());
 }
 
-void Recorder::clear() {
+void Recorder::clear() noexcept {
     lines_.clear();
 }
 
 void Recorder::printLines() const {
     for (auto [line, stmt] : lines_) {
-        std::cout << line << " " << stmt->text() << std::endl; 
+        std::cout << stmt->text() << std::endl; 
     }
 }
 
-int Recorder::nextLine(int line) const {
+int Recorder::nextLine(int line) const noexcept {
     auto it = lines_.find(line);
     if (it == lines_.end() || std::next(it) == lines_.end()) return -1;
     else return std::next(it)->first;
