@@ -4,6 +4,7 @@
 #include <iostream>
 
 Recorder::~Recorder() {
+    // 对于 lines_ 里面保存的指针指向内存要销毁掉
     for (auto [line, stmt] : lines_) {
         delete stmt;
     }
@@ -11,6 +12,7 @@ Recorder::~Recorder() {
 
 void Recorder::add(int line, Statement* stmt) {
     if (hasLine(line)) {
+        delete lines_.at(line);
         lines_.at(line) = stmt;
     } else lines_.insert({line, stmt});
 }
@@ -33,6 +35,9 @@ bool Recorder::hasLine(int line) const noexcept {
 }
 
 void Recorder::clear() noexcept {
+    for (auto [line, stmt] : lines_) {
+        delete stmt;
+    }
     lines_.clear();
 }
 

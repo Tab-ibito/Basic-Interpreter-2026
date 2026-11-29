@@ -50,9 +50,37 @@ InputStatement::InputStatement(std::string source, std::string varName) : Statem
 }
 
 void InputStatement::execute(VarState& state, Program& program) const {
-    std::cout << " ? ";
-    int val;
-    std::cin >> val;
+    std::string input;
+    bool is_valid = false;
+    bool is_negative = false;
+    int val = 0;
+    while (!is_valid) {
+        std::cout << " ? ";
+        std::getline(std::cin, input);
+        val = 0;
+        // 特判
+        if (input == "-") {
+            std::cout << "INVALID NUMBER" << std::endl;
+            continue;
+        }
+        is_valid = true;
+        int i = 0;
+        while (i < input.size()) {
+            if (i == 0 && input[i] == '-') {
+                is_negative = true;
+                i++;
+                continue;
+            }
+            if (input[i] < '0' || input[i] > '9') {
+                is_valid = false;
+                std::cout << "INVALID NUMBER" << std::endl;
+                break;
+            }
+            val = val * 10 + input[i] - 48;
+            i++;
+        }
+    }
+    if (is_negative) val = -val;
     state.setValue({varName_}, val);
     program.setPC();
 };
