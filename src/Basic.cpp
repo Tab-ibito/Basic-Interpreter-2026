@@ -31,17 +31,16 @@ int main() {
             } else if (tokens.peek()->type == TokenType::RUN) {
                 program.run();
             } else {
+                TokenType firstType = tokens.peek()->type;
                 ParsedLine parsed = parser.parseLine(tokens, line);
                 if (!parsed.getLine().has_value()) {
                     // 没有得到行号，直接执行
-                    if (tokens.peek()->type == TokenType::LET || tokens.peek()->type == TokenType::PRINT 
-                                                                || tokens.peek()->type == TokenType::INPUT)
+                    if (firstType == TokenType::LET || firstType == TokenType::PRINT || firstType == TokenType::INPUT)
                         program.execute(parsed.getStatement());
                     else throw BasicError("SYNTAX ERROR");
                 } else {
                     Statement* stmt = parsed.fetchStatement();
                     int line = *(parsed.getLine());
-                    // 手动检查行号是否合法
                     if (line <= 0) throw BasicError("SYNTAX ERROR");
                     if (stmt == nullptr) {
                         // 只有行号，删除
